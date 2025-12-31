@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "poppings", sans-serif;
+}
+.menu {
+  width: 25px;
+  height: 25px;
+  background: white;
+  border-radius: 50%;
+}
+
+body {
+  min-height: 100vh;
+  background: url("photo-1475776408506-9a5371e7a068.avif") no-repeat;
+  background-size: cover;
+  background-position: center;
+  animation: animateBg 5s linear infinite;
+}
+
+@keyframes animateBg {
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  transition: 0.5s ease;
+}
+
+.sidebar.active {
+  width: 250px;
+}
+
+.sidebar .logo-content .logo {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+.sidebar.active .logo-content .logo {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.btn {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: #327aff;
+  text-align: center;
+  line-height: 50px;
+  top: 18px;
+  left: 40%;
+}
+.sidebar.active .btn {
+  left: 80%;
+}
+
+.sidebar ul {
+  margin-top: 21px;
+}
+
+.sidebar ul li {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  list-style: none;
+  margin: 5px 0;
+  line-height: 50px;
+}
+
+.sidebar ul li input {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  padding-left: 50px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.sidebar.active ul li input {
+  padding: 0 21px 0 50px;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.5s ease;
+  border-radius: 6px;
+  left: 30px;
+}
+
+.sidebar ul .list-item.active a {
+  background-color: #327aff;
+}
+/* .sidebar ul .list-item a:hover {
+  background: #327aff;
+} */
+
+.sidebar .links-name {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sidebar.active .links-name {
+  opacity: 1;
+  transition-delay: 0.2s;
+  pointer-events: auto;
+}
+
+.sidebar ul li a:hover {
+  background: #327aff;
+}
+.sidebar ul li img {
+  margin-right: 14px;
+  line-height: 50px;
+}
+
+.sidebar ul li .tooltip {
+  position: absolute;
+  width: 123px;
+  height: 36px;
+  background: #327aff;
+  color: #fff;
+  top: 0;
+  left: 130px;
+  border-radius: 8px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  line-height: 35px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.sidebar ul li:hover .tooltip {
+  top: 50%;
+  opacity: 1;
+  transition: 0.5s ease;
+}
+
+.sidebar.active .tooltip {
+  display: none;
+}
